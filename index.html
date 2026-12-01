@@ -3,865 +3,1317 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wiz International Spell Bee - Level 1 Practice</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome for clean icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        honey: {
-                            50: '#fffbeb',
-                            100: '#fef3c7',
-                            200: '#fde68a',
-                            300: '#fcd34d',
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                            700: '#b45309',
-                        }
-                    }
-                }
+    <title>Wiz International Spell Bee - Level 1</title>
+    <style>
+        /* Reset & Base Styles - 100% Self-Contained, Zero External Dependencies */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --border-color: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --amber-50: #fffbeb;
+            --amber-100: #fef3c7;
+            --amber-200: #fde68a;
+            --amber-500: #f59e0b;
+            --amber-600: #d97706;
+            --amber-700: #b45309;
+            --indigo-50: #eef2ff;
+            --indigo-700: #4338ca;
+            --emerald-50: #ecfdf5;
+            --emerald-700: #047857;
+            --rose-50: #fff1f2;
+            --rose-700: #be123c;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --radius-xl: 20px;
+            --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header Bar */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            padding: 12px 16px;
+        }
+
+        .header-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        select, button, input {
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .control-select {
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            max-width: 210px;
+        }
+
+        .control-select:focus {
+            outline: 2px solid var(--amber-500);
+            outline-offset: 1px;
+        }
+
+        .btn-toggle {
+            padding: 8px 13px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-toggle:hover {
+            background-color: var(--bg-subtle);
+        }
+
+        .btn-toggle.active {
+            background-color: var(--amber-500);
+            border-color: var(--amber-500);
+            color: #ffffff;
+        }
+
+        /* Main Layout Container */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 20px 16px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Stats Strip */
+        .stats-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+            padding: 0 4px;
+        }
+
+        .stats-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* Card Frames */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        /* 1. Word & Pronunciation Frame */
+        .word-card {
+            padding: 24px 20px 28px;
+            text-align: center;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            gap: 8px;
+        }
+
+        .category-badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background-color: var(--amber-50);
+            color: var(--amber-700);
+            border: 1px solid var(--amber-200);
+        }
+
+        .status-indicator {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10b981;
+        }
+
+        .status-dot.loading {
+            background-color: var(--amber-500);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        .word-stage {
+            min-height: 76px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .target-word {
+            font-size: clamp(34px, 7vw, 56px);
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            word-break: break-word;
+            line-height: 1.15;
+        }
+
+        /* Practice Mode Spelling Box */
+        .practice-box {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .practice-hint {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--amber-700);
+            background-color: var(--amber-50);
+            border: 1px solid var(--amber-200);
+            padding: 6px 14px;
+            border-radius: var(--radius-md);
+        }
+
+        .practice-input-row {
+            display: flex;
+            width: 100%;
+            gap: 8px;
+        }
+
+        .practice-input {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border-color);
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .practice-input:focus {
+            outline: none;
+            border-color: var(--amber-500);
+        }
+
+        .btn-check {
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            border: none;
+            background-color: var(--amber-500);
+            color: #ffffff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-check:hover {
+            background-color: var(--amber-600);
+        }
+
+        .practice-feedback {
+            font-size: 13px;
+            font-weight: 700;
+            min-height: 20px;
+        }
+
+        .feedback-correct { color: var(--emerald-700); }
+        .feedback-wrong { color: var(--rose-700); }
+
+        .btn-reveal {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .btn-reveal:hover {
+            color: var(--amber-700);
+        }
+
+        /* Phonetics & Audio Controls Row */
+        .audio-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .phonetics-pill {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 16px;
+            color: var(--text-secondary);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            padding: 7px 14px;
+            border-radius: var(--radius-md);
+        }
+
+        .btn-pronounce {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: var(--radius-md);
+            background-color: var(--amber-100);
+            border: 1px solid var(--amber-200);
+            color: var(--amber-700);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+
+        .btn-pronounce:hover {
+            background-color: var(--amber-200);
+        }
+
+        .btn-pronounce:active {
+            transform: scale(0.97);
+        }
+
+        .speed-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .speed-control select {
+            border: none;
+            background: transparent;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .speed-control select:focus {
+            outline: none;
+        }
+
+        /* 2. Navigation Bar Frame (Directly BELOW Word card and ABOVE Meaning card) */
+        .nav-card {
+            padding: 14px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .btn-prev {
+            padding: 11px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-subtle);
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+            flex: 1;
+            max-width: 150px;
+        }
+
+        .btn-prev:hover:not(:disabled) {
+            background-color: #e2e8f0;
+        }
+
+        .btn-prev:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-next {
+            padding: 11px 20px;
+            border-radius: var(--radius-md);
+            border: none;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+            transition: transform 0.1s ease, filter 0.15s ease;
+            flex: 2;
+        }
+
+        .btn-next:hover {
+            filter: brightness(1.05);
+        }
+
+        .btn-next:active {
+            transform: scale(0.98);
+        }
+
+        .shortcuts-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        kbd {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 2px 6px;
+            font-family: ui-monospace, monospace;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 600px) {
+            .shortcuts-hint {
+                display: none;
+            }
+            .btn-prev {
+                max-width: none;
             }
         }
-    </script>
-    <style>
-        /* Smooth card transitions and subtle animations */
-        @keyframes cardPop {
-            0% { opacity: 0; transform: translateY(10px) scale(0.985); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+
+        /* 3. Meaning & Usage Example Frame */
+        .meaning-card {
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
         }
-        .animate-card {
-            animation: cardPop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
         }
-        /* Custom scrollbar for category pills on mobile */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
+
+        .pos-tag {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background-color: var(--indigo-50);
+            color: var(--indigo-700);
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
         }
-        /* Honeycomb subtle background pattern */
-        .bg-honeycomb {
-            background-color: #f8fafc;
-            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
-            background-size: 20px 20px;
+
+        .definition-text {
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.55;
+        }
+
+        .example-box {
+            background-color: var(--bg-subtle);
+            border-left: 4px solid var(--amber-500);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 14px 16px;
+        }
+
+        .example-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--amber-700);
+            margin-bottom: 4px;
+        }
+
+        .example-text {
+            font-size: 15px;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .secondary-meaning {
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Utility Hidden Class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 14px 16px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* Non-blocking Toast Message */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 50;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
-<body class="bg-honeycomb text-slate-800 min-h-screen flex flex-col selection:bg-honey-200 selection:text-honey-900">
+<body>
 
-    <!-- Header Navigation -->
-    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-            <!-- Brand Title -->
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-white flex items-center justify-center shadow-sm shadow-amber-500/20">
-                    <i class="fa-solid fa-spell-check text-lg"></i>
-                </div>
+    <!-- Top Header -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-badge" aria-hidden="true">W</div>
                 <div>
-                    <h1 class="font-display font-bold text-base sm:text-lg text-slate-900 leading-tight">
-                        Wiz International Spell Bee
-                    </h1>
-                    <p class="text-xs text-slate-500 font-medium">Word Bank 1 &bull; School Level</p>
+                    <div class="brand-title">Wiz International Spell Bee</div>
+                    <div class="brand-sub">Word Bank 1 &bull; School Level</div>
                 </div>
             </div>
 
-            <!-- Right Controls: Progress Counter & Practice Mode Toggle -->
-            <div class="flex items-center gap-2.5 sm:gap-4">
-                <!-- Progress Pill -->
-                <div class="bg-slate-100 border border-slate-200/80 px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs font-semibold text-slate-600" title="Words reviewed in this session">
-                    <i class="fa-solid fa-layer-group text-amber-500"></i>
-                    <span>Reviewed: <strong id="reviewed-count" class="text-slate-900">0</strong></span>
-                    <span class="text-slate-300">|</span>
-                    <span id="pool-size-label" class="text-slate-500">0 words</span>
-                </div>
+            <div class="header-controls">
+                <label for="category-select" class="hidden">Select Category</label>
+                <select id="category-select" class="control-select" title="Filter words by category">
+                    <option value="All Words">All Words (900+)</option>
+                    <option value="Alphabetical (A-Z)">Alphabetical (A-Z)</option>
+                    <option value="The Colour Palette">The Colour Palette</option>
+                    <option value="The Natural World">The Natural World</option>
+                    <option value="Eating and Drinking">Eating and Drinking</option>
+                    <option value="Once Upon a Time">Once Upon a Time</option>
+                    <option value="People Around You">People Around You</option>
+                    <option value="Thinking, Feeling, Being">Thinking, Feeling, Being</option>
+                </select>
 
-                <!-- Practice Mode Toggle -->
-                <button id="practice-mode-btn" type="button"
-                    class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-200 bg-white border-slate-200 text-slate-700 hover:bg-slate-50 active:scale-95"
-                    aria-pressed="false"
-                    title="Hide word spelling so you can listen and practice spelling first">
-                    <i id="practice-mode-icon" class="fa-regular fa-eye-slash text-slate-500"></i>
-                    <span id="practice-mode-text">Practice Mode</span>
+                <button id="practice-toggle-btn" type="button" class="btn-toggle" aria-pressed="false" title="Hide the word to practice spelling by listening">
+                    <span>&#127911; Practice Mode: OFF</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Content Container -->
-    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6">
+    <!-- Main Content -->
+    <main>
+        <!-- Session Progress Bar -->
+        <div class="stats-bar">
+            <span>Pool: <strong id="pool-count">0</strong> words</span>
+            <span class="stats-pill">Reviewed this session: <strong id="reviewed-count">0</strong></span>
+        </div>
 
-        <!-- Category Filter Bar -->
-        <section aria-label="Word Category Filter" class="flex flex-col gap-2">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Filter by Category</span>
-                <span id="active-category-badge" class="text-xs font-medium text-amber-700 bg-amber-100/80 px-2.5 py-0.5 rounded-full">All Words</span>
-            </div>
-            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                <!-- Category buttons dynamically populated via JS -->
-            </div>
-        </section>
-
-        <!-- Primary Flashcard Stage -->
-        <section aria-live="polite" class="flex-1 flex flex-col justify-center">
-            <div id="flashcard" class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/80 overflow-hidden transition-all duration-300">
-                
-                <!-- Card Top Metadata Strip -->
-                <div class="px-6 sm:px-8 pt-6 pb-2 flex items-center justify-between gap-2">
-                    <span id="card-category-tag" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
-                        <i class="fa-solid fa-tag text-[10px] text-amber-500"></i>
-                        <span>Alphabetical (A-Z)</span>
-                    </span>
-
-                    <div class="flex items-center gap-2">
-                        <span id="api-status-badge" class="text-[11px] font-medium text-slate-400 flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                            Ready
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Word & Phonetics Hero Area -->
-                <div class="px-6 sm:px-8 py-6 sm:py-8 text-center border-b border-slate-100">
-                    
-                    <!-- Word Display (or Practice Mode Masked Input) -->
-                    <div id="word-display-wrapper" class="min-h-[4.5rem] sm:min-h-[5.5rem] flex flex-col items-center justify-center">
-                        <h2 id="word-text" class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-slate-900 uppercase break-all">
-                            LOADING...
-                        </h2>
-                        
-                        <!-- Hidden Word Practice State -->
-                        <div id="masked-word-box" class="hidden flex-col items-center gap-3 w-full max-w-md mx-auto">
-                            <div class="flex items-center justify-center gap-2 text-amber-600 bg-amber-50 border border-amber-200/80 px-4 py-2 rounded-2xl">
-                                <i class="fa-solid fa-headphones"></i>
-                                <span class="text-sm font-semibold">Listen &amp; spell the word below</span>
-                            </div>
-                            
-                            <!-- Interactive Spelling Input -->
-                            <div class="flex w-full gap-2">
-                                <input id="spelling-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"
-                                    placeholder="Type your spelling..."
-                                    class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-center font-display font-bold text-lg uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400" />
-                                <button id="check-spelling-btn" type="button"
-                                    class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition active:scale-95">
-                                    Check
-                                </button>
-                            </div>
-                            <p id="spelling-feedback" class="text-xs font-semibold min-h-[1.25rem]"></p>
-                            
-                            <button id="reveal-word-btn" type="button"
-                                class="text-xs font-semibold text-slate-500 hover:text-amber-600 underline underline-offset-4 transition">
-                                Reveal Word Spelling
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Phonetics & Audio Pronunciation Row -->
-                    <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
-                        <span id="phonetics-text" class="font-mono text-base sm:text-lg text-slate-500 bg-slate-50 border border-slate-200/70 px-3.5 py-1 rounded-xl">
-                            /.../
-                        </span>
-
-                        <button id="speak-btn" type="button"
-                            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 font-semibold text-sm transition-all duration-150 active:scale-95 shadow-xs"
-                            title="Listen to pronunciation (Shortcut: R)">
-                            <i id="speak-icon" class="fa-solid fa-volume-high text-amber-600"></i>
-                            <span>Pronounce</span>
-                        </button>
-
-                        <button id="speak-slow-btn" type="button"
-                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200/80 font-medium text-xs transition-all duration-150 active:scale-95"
-                            title="Listen slowly">
-                            <i class="fa-solid fa-gauge-simple text-slate-400"></i>
-                            <span>0.65x</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Definition & Usage Example Body -->
-                <div class="px-6 sm:px-8 py-6 sm:py-7 bg-slate-50/60">
-                    
-                    <!-- Loading Skeleton -->
-                    <div id="details-skeleton" class="hidden space-y-4 animate-pulse">
-                        <div class="h-5 w-24 bg-slate-200 rounded-lg"></div>
-                        <div class="space-y-2">
-                            <div class="h-4 w-full bg-slate-200 rounded"></div>
-                            <div class="h-4 w-4/5 bg-slate-200 rounded"></div>
-                        </div>
-                        <div class="h-16 w-full bg-slate-200/70 rounded-2xl"></div>
-                    </div>
-
-                    <!-- Loaded Content -->
-                    <div id="details-content" class="space-y-5">
-                        <!-- Part of Speech & Meaning -->
-                        <div>
-                            <div class="flex items-center gap-2 mb-2">
-                                <span id="pos-badge" class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase tracking-wide bg-indigo-100 text-indigo-700">
-                                    noun
-                                </span>
-                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Meaning</span>
-                            </div>
-                            <p id="definition-text" class="text-base sm:text-lg text-slate-800 font-medium leading-relaxed">
-                                Loading definition...
-                            </p>
-                        </div>
-
-                        <!-- Usage Example Box -->
-                        <div id="example-box" class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs">
-                            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-600 mb-1.5">
-                                <i class="fa-solid fa-quote-left"></i>
-                                <span>Usage Example</span>
-                            </div>
-                            <p id="example-text" class="text-sm sm:text-base text-slate-600 italic leading-relaxed">
-                                "Example sentence will appear here."
-                            </p>
-                        </div>
-
-                        <!-- Secondary Meaning (Optional, if available) -->
-                        <div id="secondary-meaning-box" class="hidden pt-2 border-t border-slate-200/60">
-                            <div class="flex items-center gap-2 mb-1">
-                                <span id="secondary-pos-badge" class="px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-slate-200/80 text-slate-600">verb</span>
-                                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Alternative Meaning</span>
-                            </div>
-                            <p id="secondary-definition-text" class="text-sm text-slate-600"></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Primary Action Footer Controls -->
-        <section class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1 pb-4">
-            <div class="flex items-center gap-2 w-full sm:w-auto">
-                <button id="prev-word-btn" type="button" disabled
-                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition active:scale-95 shadow-xs">
-                    <i class="fa-solid fa-arrow-left"></i>
-                    <span>Previous</span>
-                </button>
-
-                <button id="next-word-btn" type="button"
-                    class="flex-[2] sm:flex-initial inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-display font-bold text-base shadow-lg shadow-amber-500/25 transition-all duration-150 active:scale-95">
-                    <i class="fa-solid fa-shuffle"></i>
-                    <span>Next Random Word</span>
-                </button>
-            </div>
-
-            <!-- Keyboard Shortcuts Hint -->
-            <div class="hidden md:flex items-center gap-3 text-xs text-slate-400">
-                <span class="flex items-center gap-1">
-                    <kbd class="px-2 py-1 bg-white border border-slate-200 rounded-md font-mono text-[11px] text-slate-600 shadow-2xs">Space</kbd>
-                    <span>Next Word</span>
+        <!-- 1. WORD & PRONUNCIATION CARD -->
+        <section class="card word-card" aria-live="polite">
+            <div class="card-meta">
+                <span id="word-category-badge" class="category-badge">Alphabetical (A-Z)</span>
+                <span class="status-indicator">
+                    <span id="status-dot" class="status-dot"></span>
+                    <span id="status-text">Ready</span>
                 </span>
-                <span class="flex items-center gap-1">
-                    <kbd class="px-2 py-1 bg-white border border-slate-200 rounded-md font-mono text-[11px] text-slate-600 shadow-2xs">R</kbd>
+            </div>
+
+            <div class="word-stage">
+                <!-- Standard Word Display -->
+                <h1 id="target-word" class="target-word">READY</h1>
+
+                <!-- Practice Mode Masked Input -->
+                <div id="practice-box" class="practice-box hidden">
+                    <div id="masked-blanks" class="practice-hint">Listen and type the spelling (_ _ _ _)</div>
+                    <div class="practice-input-row">
+                        <input id="spelling-input" type="text" class="practice-input" placeholder="Type spelling..." autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+                        <button id="check-btn" type="button" class="btn-check">Check</button>
+                    </div>
+                    <div id="practice-feedback" class="practice-feedback"></div>
+                    <button id="reveal-btn" type="button" class="btn-reveal">Reveal Word</button>
+                </div>
+            </div>
+
+            <!-- Phonetics, Pronounce Button & Variable Speed Selector -->
+            <div class="audio-row">
+                <span id="phonetics-display" class="phonetics-pill">/.../</span>
+
+                <button id="pronounce-btn" type="button" class="btn-pronounce" title="Listen to pronunciation (Shortcut: R)">
+                    <span>&#128266;</span>
                     <span>Pronounce</span>
-                </span>
+                </button>
+
+                <div class="speed-control" title="Select pronunciation speed">
+                    <label for="speed-select">Speed:</label>
+                    <select id="speed-select">
+                        <option value="0.5">0.5x</option>
+                        <option value="0.75">0.75x</option>
+                        <option value="1.0" selected>1.0x</option>
+                        <option value="1.25">1.25x</option>
+                    </select>
+                </div>
             </div>
         </section>
 
+        <!-- 2. NAVIGATION BAR (Directly BELOW Word card and ABOVE Meaning card) -->
+        <section class="card nav-card" aria-label="Word Navigation">
+            <div class="nav-buttons">
+                <button id="prev-btn" type="button" class="btn-prev" disabled>&larr; Previous</button>
+                <button id="next-btn" type="button" class="btn-next">&#128256; Next Random Word</button>
+            </div>
+            <div class="shortcuts-hint">
+                <span><kbd>Space</kbd> Next</span>
+                <span><kbd>R</kbd> Repeat</span>
+            </div>
+        </section>
+
+        <!-- 3. MEANING & USAGE EXAMPLE CARD -->
+        <section class="card meaning-card" aria-live="polite">
+            <div>
+                <div class="section-header">
+                    <span id="pos-tag" class="pos-tag">vocabulary</span>
+                    <span class="section-label">Meaning</span>
+                </div>
+                <p id="definition-display" class="definition-text">Fetching definition...</p>
+            </div>
+
+            <div class="example-box">
+                <div class="example-label">Usage Example</div>
+                <p id="example-display" class="example-text">"Usage example will appear here."</p>
+            </div>
+
+            <div id="secondary-meaning-box" class="secondary-meaning hidden">
+                <strong id="secondary-pos" style="text-transform: uppercase; font-size: 11px;">noun:</strong>
+                <span id="secondary-def"></span>
+            </div>
+        </section>
     </main>
 
-    <!-- Custom Notification Toast (No alert() used) -->
-    <div id="toast-message" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
-        <i class="fa-solid fa-circle-info text-amber-400"></i>
-        <span id="toast-text">Notification</span>
-    </div>
+    <!-- Copyright Footer -->
+    <footer>
+        &copy; 2026 Raghu Pilli
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status"></div>
 
     <script>
-        /**
-         * Complete Categorized Word Bank extracted from SpellBeeWordsL1.pdf
-         * Contains all A-Z words and the 6 Thematic Categories (900+ words total).
-         */
-        const WORD_BANK = {
-            "Alphabetical (A-Z)": [
-                // A
-                "A", "ABACUS", "ABIDE", "ABODE", "ACCEPT", "ACCESS", "ADDITION", "ADJUST", "ADMIT", "ADMIRE", "ADOPT", "ADORE", "ADULT", "ADVICE", "ALAS", "ALBUM", "ALIVE", "ALLOW", "ALMOST", "ALONG", "ALIEN", "ALWAYS", "ANGEL", "ANKLE", "ANSWER", "APART", "AREA", "AROUND", "ASLEEP", "ATLAS", "ATOM", "ATTEND", "AWARE", "AWAY",
-                // B
-                "BACK", "BADGE", "BAIL", "BAKERY", "BALLOON", "BALM", "BANG", "BATTLE", "BEARD", "BEGGAR", "BEHALF", "BEHAVE", "BELOW", "BENCH", "BESIDE", "BIBLE", "BITTER", "BLADE", "BLAME", "BLAST", "BLIND", "BLINK", "BLANK", "BLEED", "BOARD", "BOOT", "BORE", "BORN", "BOTTOM", "BOUND", "BRANCH", "BRAVO", "BRAVE", "BRICK", "BRIGHT", "BRIDGE", "BROOM", "BUBBLE", "BUILD", "BUSH", "BUSY", "BUTTON", "BUZZ",
-                // C
-                "CAGE", "CAMP", "CANCEL", "CARD", "CARGO", "CAROL", "CARPET", "CARTOON", "CATCH", "CAVE", "CENTRE", "CHAIN", "CHANCE", "CHASE", "CHAT", "CHEAP", "CHEAT", "CHECK", "CHIEF", "CHIRP", "CHIT", "CHOOSE", "CIRCUS", "CLIMB", "CLINIC", "CLOCK", "CLOSE", "CLOTH", "CONE", "COLLAR", "COVER", "CREAM", "CROSS", "CROWD", "CURB", "CURE", "CURVE",
-                // D
-                "DAIRY", "DAMP", "DARK", "DATA", "DAWN", "DEAF", "DECAY", "DECIDE", "DEEP", "DEFEAT", "DELAY", "DELETE", "DENSE", "DESK", "DIARY", "DIET", "DIGGING", "DIMPLE", "DOLL", "DOLLAR", "DOME", "DOZEN", "DRAFT", "DRAIN", "DRIVE", "DULL", "DUST", "DUTY",
-                // E
-                "ECHO", "EARLY", "EARN", "EASILY", "EDGE", "EDIT", "ELECT", "EMAIL", "EMPTY", "ENEMY", "ENTER", "EQUAL", "ESTATE", "ESSAY", "EVENT", "EXACT", "EXIST", "EXIT", "EXCITE", "EXTRA",
-                // F
-                "FACE", "FACIAL", "FACT", "FADE", "FAIR", "FAKE", "FALL", "FAME", "FAMILY", "FAMOUS", "FEAST", "FEVER", "FIELD", "FIERY", "FILM", "FILTH", "FINEST", "FINAL", "FINISH", "FINELY", "FLAG", "FLAME", "FLAP", "FLAT", "FLEE", "FLESH", "FORCE", "FORK", "FORM", "FORT", "FOUL", "FURY", "FUSE", "FUSS", "FUZZY",
-                // G
-                "GAIN", "GAME", "GANG", "GATHER", "GAZE", "GEAR", "GATE", "GIFT", "GLIDE", "GLITTER", "GLOBAL", "GLOBE", "GLOOM", "GRAND", "GRAVY", "GRAZE", "GRIP", "GROUP", "GROOM", "GUIDE", "GUILT",
-                // H
-                "HACK", "HAIL", "HALT", "HALL", "HANGER", "HARSH", "HASTE", "HASTY", "HEAL", "HEAP", "HEAT", "HERO", "HIDE", "HIKE", "HIRE", "HIVE", "HOIST", "HONOUR", "HOOD", "HOTEL", "HOST", "HOUR", "HOWL", "HUSH", "HUSK",
-                // I
-                "ICON", "IDOL", "IMAGE", "IMAGINE", "FUTURE", "INCH", "INCOME", "INDEX", "INDIA", "INDIGO", "INFECT", "INFORM", "INFIRM", "INFUSE", "INSULT", "INVENT", "INVITE", "IRON", "IVORY",
-                // J
-                "JACK", "JACKAL", "JAIL", "JANUARY", "JEANS", "JEEP", "JELLY", "JERK", "JERSEY", "JEST", "JUDGE", "JUNIOR", "JURY",
-                // K
-                "KARATE", "KEEN", "KENNEL", "KETTLE", "KHAKI", "KINGDOM", "KNEEL", "KNIGHT", "KNOB", "KNOCK",
-                // L
-                "LABEL", "LACE", "LACK", "LAMB", "LANE", "LAPTOP", "LARK", "LASER", "LATCH", "LATTER", "LAUGH", "LAVISH", "LAWN", "LEAD", "LEAP", "LEARN", "LAYOUT", "LEADER", "LEAF", "LEAK", "LEASE", "LEGAL", "LIFE", "LENS", "LESSON", "LEVER", "LIBRARY", "LIKELY", "LIME", "LIMIT", "LINEAR", "LINEN", "LOCK", "LOFT", "LOGIC", "LOGO", "LONG", "LOOSE", "LOST", "LEVEL", "LOUDLY", "LOWEST",
-                // M
-                "MACE", "MACHINE", "MAGNET", "MAIN", "MAJOR", "MAKER", "MALARIA", "MALE", "MALL", "MAIL", "MANIA", "MANLY", "MANNER", "MARGIN", "MARK", "MART", "MASH", "MASK", "MASTER", "MATERIAL", "MATTER", "MAZE", "MEASURE", "MEEK", "MENTION", "MERGE", "MERIT", "MILE", "MILL", "MINOR", "MISER", "MISUSE", "MOCK", "MORAL", "MUNCH",
-                // N
-                "NAIL", "NAKED", "NAPKIN", "NAPPY", "NATION", "NATIONAL", "NATIVE", "NATURAL", "NATURE", "NAUGHTY", "NAVAL", "NEARLY", "NEAT", "NEEDY", "NEEDLE", "NEWS", "NOTE", "NONE", "NORM", "NOTICE", "NOUN", "NOVEL", "NUMBER",
-                // O
-                "OBEY", "OCCUR", "ODDLY", "OFFICE", "OFFICER", "OFTEN", "OLIVE", "OMEN", "ONSET", "OPTION", "ORAL", "ORBIT", "ORDER", "ORGAN", "OUNCE", "OVEN", "OVAL", "OWNER",
-                // P
-                "PACE", "PACK", "PACT", "PADDLE", "PADDY", "PAIR", "PALE", "PALM", "PAPER", "PARCEL", "PARK", "PARTY", "PATCH", "PEEL", "PEEP", "PENAL", "PENNY", "PEPPER", "PERFORM", "PETROL", "PETTY", "PIANO", "PICKLE", "PICNIC", "PICTURE", "PILLOW", "PINE", "PIPE", "PIPER", "PITCH", "PLACE", "PLAIN", "PLAN", "PLAY", "PLEAT", "PLUMP", "PLUS", "POEM", "POINT", "POOR", "POUR", "PRAY", "PRESENT", "PRESS", "PRETTY", "PRINT", "PRIZE", "PROFIT", "PUBLIC", "PUPIL", "PURSE", "PURE", "PUSH",
-                // Q
-                "QUAKE", "QUICK", "QUIT", "QUILL", "QUIP",
-                // R
-                "RACE", "RADAR", "RADIO", "RAID", "RAISE", "RANK", "RARE", "READ", "REAL", "REASON", "RECUR", "REJECT", "REMAIN", "REMOVE", "RENT", "REPAIR", "REPLY", "RETAIN", "RETURN", "RIBBON", "RICH", "RIDE", "RIFLE", "RIGHT", "RING", "RIVAL", "ROAM", "ROAR", "ROBIN", "ROTTEN", "ROUND", "ROUT", "ROUGH", "ROVER", "ROYAL", "RUIN", "RUSH", "RUST",
-                // S
-                "SACK", "SAFE", "SIGHT", "SAINT", "SAKE", "SANDAL", "SANITY", "SANDWICH", "SATIN", "SAUCE", "SAVE", "SATISFY", "SCANT", "SCARE", "SCORE", "SCRAP", "SCREEN", "SCREW", "SECRET", "SECTOR", "SERIAL", "SERVANT", "SETTLE", "SHADE", "SHAKE", "SHAPE", "SHED", "SHEET", "SHELL", "SHINE", "SHIRK", "SHORE", "SHOUT", "SHOVEL", "SIGNAL", "SILKY", "SIMILAR", "SIMPLE", "SINGLE", "SINK", "SIZE", "SKATE", "SKETCH", "SKILL", "SLACK", "SLICE", "SLIDE", "SLOPE", "SLUM", "SMOKE", "SMOOTH", "SNACK", "SNORE", "SOLID", "SOLVE", "SOMEONE", "SONG", "SORE", "SORRY", "SOUND", "SOUR", "SOUTH", "SPADE", "SPECIAL", "SPEECH", "SPILL", "SPITE", "STABLE", "STACK", "STAGE", "STAMP", "STATE", "STITCH", "STOVE", "STRAW", "STYLE", "SWELL", "SWING", "SWITCH", "SYMBOL", "SYRUP",
-                // T
-                "TABLE", "TACKLE", "TADPOLE", "TAILOR", "TALENT", "TAPE", "TARGET", "TART", "TASK", "TEAR", "TEASE", "TEMPLE", "TEND", "TENDER", "TENSE", "TEST", "TERM", "THEME", "THIEVES", "THANK", "THREAD", "THRILL", "TICKET", "TICKLE", "TIDY", "TIGHT", "TILT", "TIMID", "TINSEL", "TITLE", "TOIL", "TOKEN", "TOMB", "TONER", "TOOL", "TORCH", "TOWARD", "TOWER", "TOXIN", "TRACK", "TRADE", "TRAGIC", "TRAIL", "TRAM", "TRAP", "TRAVEL", "TRAY", "TREAT", "TRIAL", "TRIBE", "TRILL", "TROPHY", "TROUBLE", "TRUCE", "TRUCK", "TRUST", "TUNE", "TUNNEL", "TURF", "TURTLE", "TUTOR", "TURN", "TWIN", "TWIST", "TORN",
-                // U
-                "UGLY", "UMBRELLA", "UNABLE", "UNDER", "UNDO", "UNFIT", "UNIT", "UNITY", "UNTIDY", "UNTRUE", "UNUSED", "UPPER", "URGE", "URBAN", "URGENT", "USAGE", "USUAL",
-                // V
-                "VALID", "VALUE", "VANITY", "VAULT", "VEIL", "VEIN", "VERB", "VEST", "VICE", "VICTIM", "VILLAIN", "VIOLENT", "VIRUS", "VISUAL", "VITAL", "VIVID", "VOCAL",
-                // W
-                "WAFT", "WAGER", "WANE", "WARD", "WARM", "WARN", "WARP", "WASTE", "WEAK", "WEARY", "WEATHER", "WEEK", "WEIGH", "WHEEL", "WHILE", "WHIM", "WHIP", "WHISPER", "WICKED", "WIDE", "WIPE", "WIRE", "WISE", "WITHER", "WONDER", "WOODEN", "WORRY", "WORST", "WRAP", "WRIST", "WRITER", "WRONG",
-                // Y
-                "YANK", "YAWN", "YEARN", "YELL", "YOLK", "YOUNG",
-                // Z
-                "ZAP", "ZEAL", "ZEST", "ZONE"
-            ],
-            "The Colour Palette": [
-                "AMBER", "BLACK", "BLUE", "BRONZE", "BROWN", "COPPER", "GOLD", "GREEN", "GREY", "JADE", "PINK", "PURPLE", "RED", "VIOLET", "WHITE", "YELLOW"
-            ],
-            "The Natural World": [
-                "ALLIGATOR", "ANIMAL", "BEAR", "BEAVER", "BOAR", "BUSH", "CAMEL", "CLIFF", "CLIMATE", "CLOUD", "COBRA", "CORN", "COTTON", "CROW", "DEER", "DOLPHIN", "DOVE", "DONKEY", "EAGLE", "EARTH", "FARM", "FIELD", "FIRE", "FISH", "FLOWER", "FOREST", "GARDEN", "GRASS", "GOAT", "GULF", "HERB", "HILL", "HORSE", "HUMID", "INSECT", "JUNGLE", "JUTE", "KITTEN", "LAKE", "LAMB", "LAND", "LEAF", "LIGHT", "LION", "MICE", "MONKEY", "MOON", "MORNING", "MOTH", "NEST", "NIGHT", "OCEAN", "OTTER", "PARROT", "PENGUIN", "PIGEON", "PLANT", "POND", "PONY", "PUPPY", "RABBIT", "RAINBOW", "REEF", "RIVER", "ROCK", "ROOT", "SAND", "SEASON", "SHARK", "SHEEP", "SHELL", "SNAKE", "SNOW", "SOIL", "SPARROW", "SPIDER", "SUMMER", "SWAN", "TIDE", "TIGER", "TOAD", "TREE", "VALLEY", "WARM", "WHALE", "WIND", "WING", "WINTER", "WOLF", "WOOD", "WORM"
-            ],
-            "Eating and Drinking": [
-                "APPLE", "BAKE", "BANANA", "BOIL", "BOWL", "BREAD", "BUTTER", "CAKE", "CANDY", "CARROT", "COFFEE", "COOK", "DINNER", "DRINK", "EGGS", "FLOUR", "FORK", "FRUIT", "GRAPE", "GRILL", "HEALTH", "HONEY", "HUNGRY", "JELLY", "JUICE", "KETTLE", "LEMON", "LUNCH", "MANGO", "MEAT", "MILK", "MUNCH", "NOODLES", "ONION", "ORANGE", "OVEN", "PEAR", "PEPPER", "PICKLE", "PIZZA", "PLATE", "PLUM", "RICE", "ROAST", "SALAD", "SALT", "SAUCE", "SNACK", "SOUP", "SPOON", "STEW", "STIR", "STOVE", "SUGAR", "TASTE", "TEAPOT", "THIRST", "TOAST", "TOFFEE", "TOMATO", "WATER"
-            ],
-            "Once Upon a Time": [
-                "BEAST", "BEWITCH", "CASTLE", "CURSE", "DEMON", "DRAGON", "EERIE", "ENCHANT", "FAIRY", "FANTASY", "FATE", "GHOST", "GIANT", "HAUNT", "KING", "LEGEND", "LUCK", "MAGIC", "MONSTER", "MYTH", "POTION", "QUEEN", "QUEST", "SPELL", "SPIRIT", "TRICK", "WAND", "WISH"
-            ],
-            "People Around You": [
-                "ACTOR", "AUNT", "BARBER", "CLOWN", "DANCER", "DAUGHTER", "DRIVER", "FATHER", "GUARD", "HELPER", "HUNTER", "MAID", "MOTHER", "NANNY", "NURSE", "PAINTER", "PILOT", "POLICE", "SAILOR", "SINGER", "TAILOR", "TEACHER", "THIEF", "UNCLE", "WAITER", "WORKER"
-            ],
-            "Thinking, Feeling, Being": [
-                "AFRAID", "ALERT", "ALIVE", "ANGRY", "BOLD", "BRAVE", "CALM", "CARE", "DARE", "DREAM", "EAGER", "ENJOY", "FAITH", "FEAR", "FEEL", "FREE", "GENTLE", "GLAD", "GREEDY", "HAPPY", "HATE", "HONEST", "HOPE", "IDEA", "JOYFUL", "KEEN", "KIND", "LOVE", "MERCY", "MERRY", "NOBLE", "PAIN", "PANIC", "PITY", "PRIDE", "QUIET", "RAGE", "RELAX", "SELFISH", "SHOCK", "SILLY", "SMART", "SMILE", "SULK", "TIRED", "UPSET", "WEEP", "WORRY"
-            ]
-        };
+        (function () {
+            "use strict";
 
-        // Application State
-        const state = {
-            selectedCategory: "All Words",
-            wordPool: [],
-            history: [],
-            historyIndex: -1,
-            currentItem: null,
-            practiceMode: false,
-            wordRevealed: false,
-            cache: new Map(), // Instantaneous local memory cache for fetched dictionary entries
-            reviewedSet: new Set()
-        };
-
-        // DOM References
-        const els = {
-            categoryFilters: document.getElementById("category-filters"),
-            activeCategoryBadge: document.getElementById("active-category-badge"),
-            poolSizeLabel: document.getElementById("pool-size-label"),
-            reviewedCount: document.getElementById("reviewed-count"),
-            practiceModeBtn: document.getElementById("practice-mode-btn"),
-            practiceModeIcon: document.getElementById("practice-mode-icon"),
-            practiceModeText: document.getElementById("practice-mode-text"),
-            flashcard: document.getElementById("flashcard"),
-            cardCategoryTag: document.getElementById("card-category-tag"),
-            apiStatusBadge: document.getElementById("api-status-badge"),
-            wordText: document.getElementById("word-text"),
-            maskedWordBox: document.getElementById("masked-word-box"),
-            spellingInput: document.getElementById("spelling-input"),
-            checkSpellingBtn: document.getElementById("check-spelling-btn"),
-            spellingFeedback: document.getElementById("spelling-feedback"),
-            revealWordBtn: document.getElementById("reveal-word-btn"),
-            phoneticsText: document.getElementById("phonetics-text"),
-            speakBtn: document.getElementById("speak-btn"),
-            speakSlowBtn: document.getElementById("speak-slow-btn"),
-            speakIcon: document.getElementById("speak-icon"),
-            detailsSkeleton: document.getElementById("details-skeleton"),
-            detailsContent: document.getElementById("details-content"),
-            posBadge: document.getElementById("pos-badge"),
-            definitionText: document.getElementById("definition-text"),
-            exampleBox: document.getElementById("example-box"),
-            exampleText: document.getElementById("example-text"),
-            secondaryMeaningBox: document.getElementById("secondary-meaning-box"),
-            secondaryPosBadge: document.getElementById("secondary-pos-badge"),
-            secondaryDefinitionText: document.getElementById("secondary-definition-text"),
-            prevWordBtn: document.getElementById("prev-word-btn"),
-            nextWordBtn: document.getElementById("next-word-btn"),
-            toastMessage: document.getElementById("toast-message"),
-            toastText: document.getElementById("toast-text")
-        };
-
-        /**
-         * Displays a brief non-intrusive toast notification
-         */
-        let toastTimeout;
-        function showToast(msg) {
-            els.toastText.textContent = msg;
-            els.toastMessage.classList.remove("translate-y-16", "opacity-0");
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                els.toastMessage.classList.add("translate-y-16", "opacity-0");
-            }, 2600);
-        }
-
-        /**
-         * Builds the active word pool based on the selected category
-         */
-        function buildWordPool(category) {
-            const items = [];
-            if (category === "All Words") {
-                const seen = new Set();
-                for (const [catName, words] of Object.entries(WORD_BANK)) {
-                    for (const w of words) {
-                        const clean = w.trim().toUpperCase();
-                        if (!seen.has(clean)) {
-                            seen.add(clean);
-                            items.push({ word: clean, category: catName });
-                        }
+            /**
+             * Safe Storage Wrapper (prevents SecurityError in sandboxed iframes)
+             */
+            const safeStorage = {
+                get(key, fallback) {
+                    try {
+                        const val = window.localStorage.getItem(key);
+                        return val !== null ? val : fallback;
+                    } catch (e) {
+                        return fallback;
+                    }
+                },
+                set(key, value) {
+                    try {
+                        window.localStorage.setItem(key, value);
+                    } catch (e) {
+                        // Ignore storage restriction errors in sandboxed previews
                     }
                 }
-            } else {
-                const words = WORD_BANK[category] || [];
-                const seen = new Set();
-                for (const w of words) {
-                    const clean = w.trim().toUpperCase();
-                    if (!seen.has(clean)) {
-                        seen.add(clean);
-                        items.push({ word: clean, category });
-                    }
-                }
-            }
-            return items;
-        }
-
-        /**
-         * Renders the interactive category pills
-         */
-        function renderCategoryButtons() {
-            const categories = ["All Words", ...Object.keys(WORD_BANK)];
-            els.categoryFilters.innerHTML = "";
-
-            categories.forEach(cat => {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                const isSelected = state.selectedCategory === cat;
-                btn.className = isSelected
-                    ? "shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-xs transition"
-                    : "shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200/90 hover:bg-slate-50 hover:text-slate-900 transition";
-                btn.textContent = cat;
-                btn.addEventListener("click", () => selectCategory(cat));
-                els.categoryFilters.appendChild(btn);
-            });
-        }
-
-        /**
-         * Handles switching categories and loading a fresh random word
-         */
-        function selectCategory(category) {
-            state.selectedCategory = category;
-            state.wordPool = buildWordPool(category);
-            els.activeCategoryBadge.textContent = category;
-            els.poolSizeLabel.textContent = `${state.wordPool.length} words`;
-            renderCategoryButtons();
-            loadNextRandomWord();
-        }
-
-        /**
-         * Pronounces the current word using browser Web Speech API
-         */
-        function pronounceWord(rate = 0.95) {
-            if (!state.currentItem) return;
-            const word = state.currentItem.word.toLowerCase();
-
-            if (!("speechSynthesis" in window)) {
-                showToast("Audio pronunciation is not supported in this browser.");
-                return;
-            }
-
-            try {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(word);
-                utterance.lang = "en-US";
-                utterance.rate = rate;
-                utterance.pitch = 1.0;
-
-                // Prefer clear English voices if available
-                const voices = window.speechSynthesis.getVoices();
-                const preferredVoice = voices.find(v => v.lang.startsWith("en") && (v.name.includes("Google") || v.name.includes("Natural") || v.name.includes("Samantha")))
-                    || voices.find(v => v.lang.startsWith("en"));
-                if (preferredVoice) utterance.voice = preferredVoice;
-
-                utterance.onstart = () => {
-                    els.speakIcon.classList.add("fa-beat");
-                };
-                utterance.onend = () => {
-                    els.speakIcon.classList.remove("fa-beat");
-                };
-                utterance.onerror = () => {
-                    els.speakIcon.classList.remove("fa-beat");
-                };
-
-                window.speechSynthesis.speak(utterance);
-            } catch (err) {
-                console.error("Speech synthesis error:", err);
-            }
-        }
-
-        /**
-         * Fetches phonetics, part of speech, definition, and usage example from dictionaryapi.dev
-         * Uses local in-memory cache for instant repeat access and graceful fallbacks.
-         */
-        async function fetchWordDetails(word) {
-            const key = word.toLowerCase();
-            if (state.cache.has(key)) {
-                return state.cache.get(key);
-            }
-
-            try {
-                const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`);
-                if (!response.ok) {
-                    throw new Error(`Dictionary entry not found (${response.status})`);
-                }
-
-                const data = await response.json();
-                const entry = data[0];
-
-                // Extract best IPA phonetic string
-                let phonetic = entry.phonetic || "";
-                if (!phonetic && Array.isArray(entry.phonetics)) {
-                    const foundPhonetic = entry.phonetics.find(p => p.text && p.text.trim().length > 0);
-                    if (foundPhonetic) phonetic = foundPhonetic.text;
-                }
-                if (!phonetic) {
-                    phonetic = `/${key}/`;
-                }
-
-                // Extract primary meaning & usage example
-                let primaryPos = "word";
-                let primaryDef = "Definition unavailable.";
-                let exampleSentence = "";
-                let secondaryPos = "";
-                let secondaryDef = "";
-
-                if (Array.isArray(entry.meanings) && entry.meanings.length > 0) {
-                    // Look for a meaning that contains an example first if possible
-                    let chosenMeaning = entry.meanings[0];
-                    let chosenDefObj = chosenMeaning.definitions[0];
-
-                    for (const m of entry.meanings) {
-                        const defWithEx = m.definitions.find(d => d.example && d.example.trim().length > 0);
-                        if (defWithEx) {
-                            chosenMeaning = m;
-                            chosenDefObj = defWithEx;
-                            break;
-                        }
-                    }
-
-                    primaryPos = chosenMeaning.partOfSpeech || "word";
-                    primaryDef = chosenDefObj?.definition || "No definition provided.";
-                    exampleSentence = chosenDefObj?.example || "";
-
-                    // Check if there's a second part of speech or secondary definition
-                    const altMeaning = entry.meanings.find(m => m.partOfSpeech !== primaryPos && m.definitions?.[0]?.definition);
-                    if (altMeaning) {
-                        secondaryPos = altMeaning.partOfSpeech;
-                        secondaryDef = altMeaning.definitions[0].definition;
-                    } else if (chosenMeaning.definitions.length > 1 && chosenMeaning.definitions[1].definition !== primaryDef) {
-                        secondaryPos = primaryPos;
-                        secondaryDef = chosenMeaning.definitions[1].definition;
-                    }
-                }
-
-                // Provide a clean contextual fallback example if the API entry didn't include one
-                if (!exampleSentence) {
-                    exampleSentence = `Can you spell and use the word "${word.toLowerCase()}" in a complete sentence?`;
-                }
-
-                const parsed = {
-                    phonetic,
-                    partOfSpeech: primaryPos,
-                    definition: primaryDef,
-                    example: exampleSentence,
-                    secondaryPos,
-                    secondaryDef,
-                    source: "live"
-                };
-
-                state.cache.set(key, parsed);
-                return parsed;
-            } catch (error) {
-                // Graceful fallback when offline or word is a proper noun (e.g., INDIA, JANUARY)
-                const fallback = {
-                    phonetic: `/${key}/`,
-                    partOfSpeech: word === "INDIA" || word === "JANUARY" ? "proper noun" : "vocabulary",
-                    definition: word === "INDIA"
-                        ? "A country in South Asia and the seventh-largest country by area."
-                        : word === "JANUARY"
-                        ? "The first month of the year in the Gregorian calendar."
-                        : `Official Spell Bee Level 1 vocabulary word (${state.currentItem?.category || "General"}). Click 'Pronounce' to hear it spoken aloud.`,
-                    example: `The student spelled "${word.toLowerCase()}" accurately during the Spell Bee competition.`,
-                    secondaryPos: "",
-                    secondaryDef: "",
-                    source: "fallback"
-                };
-                state.cache.set(key, fallback);
-                return fallback;
-            }
-        }
-
-        /**
-         * Updates the visibility of the target word depending on Practice Mode state
-         */
-        function syncPracticeModeUI() {
-            if (state.practiceMode && !state.wordRevealed) {
-                els.wordText.classList.add("hidden");
-                els.maskedWordBox.classList.remove("hidden");
-                els.maskedWordBox.classList.add("flex");
-                els.spellingInput.value = "";
-                els.spellingFeedback.textContent = "";
-                setTimeout(() => els.spellingInput.focus(), 50);
-            } else {
-                els.wordText.classList.remove("hidden");
-                els.maskedWordBox.classList.add("hidden");
-                els.maskedWordBox.classList.remove("flex");
-            }
-        }
-
-        /**
-         * Masks the target word inside definitions or examples while in Practice Mode
-         */
-        function maskTargetWordInText(text, targetWord) {
-            if (!state.practiceMode || state.wordRevealed || !text || targetWord.length <= 2) {
-                return text;
-            }
-            const escaped = targetWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const regex = new RegExp(`\\b${escaped}\\b`, "gi");
-            return text.replace(regex, "_____");
-        }
-
-        /**
-         * Renders a selected word item onto the flashcard
-         */
-        async function displayWordItem(item) {
-            state.currentItem = item;
-            state.wordRevealed = false;
-            state.reviewedSet.add(item.word);
-            els.reviewedCount.textContent = state.reviewedSet.size;
-
-            // Update navigation buttons
-            els.prevWordBtn.disabled = state.historyIndex <= 0;
-
-            // Trigger smooth card pop animation
-            els.flashcard.classList.remove("animate-card");
-            void els.flashcard.offsetWidth; // Force reflow
-            els.flashcard.classList.add("animate-card");
-
-            // Set word and category
-            els.wordText.textContent = item.word;
-            els.cardCategoryTag.querySelector("span").textContent = item.category;
-            syncPracticeModeUI();
-
-            // Show loading state for dictionary details
-            els.phoneticsText.textContent = "/.../";
-            els.detailsContent.classList.add("hidden");
-            els.detailsSkeleton.classList.remove("hidden");
-            els.apiStatusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> Looking up...`;
-
-            // Auto-pronounce if Practice Mode is enabled so student immediately hears the word
-            if (state.practiceMode) {
-                pronounceWord(0.92);
-            }
-
-            // Fetch dictionary details
-            const details = await fetchWordDetails(item.word);
-
-            // Prevent race condition if user clicked Next quickly
-            if (state.currentItem?.word !== item.word) return;
-
-            els.phoneticsText.textContent = details.phonetic;
-            els.posBadge.textContent = details.partOfSpeech;
-
-            const safeDefinition = maskTargetWordInText(details.definition, item.word);
-            const safeExample = maskTargetWordInText(details.example, item.word);
-
-            els.definitionText.textContent = safeDefinition;
-            els.exampleText.textContent = `"${safeExample.replace(/^"|"$/g, '')}"`;
-
-            if (details.secondaryDef) {
-                els.secondaryMeaningBox.classList.remove("hidden");
-                els.secondaryPosBadge.textContent = details.secondaryPos;
-                els.secondaryDefinitionText.textContent = maskTargetWordInText(details.secondaryDef, item.word);
-            } else {
-                els.secondaryMeaningBox.classList.add("hidden");
-            }
-
-            els.detailsSkeleton.classList.add("hidden");
-            els.detailsContent.classList.remove("hidden");
-
-            els.apiStatusBadge.innerHTML = details.source === "live"
-                ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Dictionary Verified`
-                : `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Word Bank Entry`;
-        }
-
-        /**
-         * Selects a random word from the current pool (avoiding immediate repeats)
-         */
-        function loadNextRandomWord() {
-            if (state.wordPool.length === 0) return;
-
-            // If user navigated backward in history, move forward first
-            if (state.historyIndex < state.history.length - 1) {
-                state.historyIndex++;
-                displayWordItem(state.history[state.historyIndex]);
-                return;
-            }
-
-            let candidate;
-            if (state.wordPool.length === 1) {
-                candidate = state.wordPool[0];
-            } else {
-                do {
-                    const randomIndex = Math.floor(Math.random() * state.wordPool.length);
-                    candidate = state.wordPool[randomIndex];
-                } while (state.currentItem && candidate.word === state.currentItem.word);
-            }
-
-            state.history.push(candidate);
-            state.historyIndex = state.history.length - 1;
-            displayWordItem(candidate);
-        }
-
-        /**
-         * Moves to the previous word in session history
-         */
-        function loadPreviousWord() {
-            if (state.historyIndex > 0) {
-                state.historyIndex--;
-                displayWordItem(state.history[state.historyIndex]);
-            }
-        }
-
-        /**
-         * Toggles Practice Mode (Hide Word) on/off
-         */
-        function togglePracticeMode() {
-            state.practiceMode = !state.practiceMode;
-            state.wordRevealed = false;
-
-            els.practiceModeBtn.setAttribute("aria-pressed", String(state.practiceMode));
-            if (state.practiceMode) {
-                els.practiceModeBtn.classList.remove("bg-white", "text-slate-700", "border-slate-200");
-                els.practiceModeBtn.classList.add("bg-amber-500", "text-white", "border-amber-500", "shadow-sm");
-                els.practiceModeIcon.className = "fa-solid fa-eye-slash text-white";
-                els.practiceModeText.textContent = "Practice: ON";
-                showToast("Practice Mode ON: Listen and spell the hidden word!");
-                pronounceWord(0.92);
-            } else {
-                els.practiceModeBtn.classList.add("bg-white", "text-slate-700", "border-slate-200");
-                els.practiceModeBtn.classList.remove("bg-amber-500", "text-white", "border-amber-500", "shadow-sm");
-                els.practiceModeIcon.className = "fa-regular fa-eye-slash text-slate-500";
-                els.practiceModeText.textContent = "Practice Mode";
-                showToast("Practice Mode OFF: Showing all words.");
-            }
-
-            // Re-render current card to apply or remove masking
-            if (state.currentItem) {
-                displayWordItem(state.currentItem);
-            }
-        }
-
-        /**
-         * Validates user's spelling attempt in Practice Mode
-         */
-        function checkSpellingAttempt() {
-            if (!state.currentItem) return;
-            const guess = els.spellingInput.value.trim().toUpperCase();
-            const target = state.currentItem.word.toUpperCase();
-
-            if (!guess) {
-                els.spellingFeedback.textContent = "Please type your spelling first.";
-                els.spellingFeedback.className = "text-xs font-semibold text-amber-600 min-h-[1.25rem]";
-                return;
-            }
-
-            if (guess === target) {
-                els.spellingFeedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Correct! "${target}" is spelled right!`;
-                els.spellingFeedback.className = "text-xs font-bold text-emerald-600 min-h-[1.25rem]";
-                setTimeout(() => {
-                    state.wordRevealed = true;
-                    displayWordItem(state.currentItem);
-                }, 750);
-            } else {
-                els.spellingFeedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Not quite — listen again and try once more!`;
-                els.spellingFeedback.className = "text-xs font-semibold text-rose-600 min-h-[1.25rem]";
-                pronounceWord(0.75);
-            }
-        }
-
-        // Event Listeners
-        els.nextWordBtn.addEventListener("click", loadNextRandomWord);
-        els.prevWordBtn.addEventListener("click", loadPreviousWord);
-        els.speakBtn.addEventListener("click", () => pronounceWord(0.95));
-        els.speakSlowBtn.addEventListener("click", () => pronounceWord(0.65));
-        els.practiceModeBtn.addEventListener("click", togglePracticeMode);
-        els.checkSpellingBtn.addEventListener("click", checkSpellingAttempt);
-
-        els.spellingInput.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-                e.preventDefault();
-                checkSpellingAttempt();
-            }
-        });
-
-        els.revealWordBtn.addEventListener("click", () => {
-            state.wordRevealed = true;
-            if (state.currentItem) {
-                displayWordItem(state.currentItem);
-            }
-        });
-
-        // Keyboard Shortcuts (Spacebar for Next Word, R for Pronounce)
-        document.addEventListener("keydown", (e) => {
-            // Ignore shortcuts while typing in the spelling input
-            if (document.activeElement === els.spellingInput) return;
-
-            if (e.code === "Space") {
-                e.preventDefault();
-                loadNextRandomWord();
-            } else if (e.key === "r" || e.key === "R") {
-                e.preventDefault();
-                pronounceWord(0.95);
-            }
-        });
-
-        // Preload Web Speech API voices when available
-        if ("speechSynthesis" in window) {
-            window.speechSynthesis.onvoiceschanged = () => {
-                window.speechSynthesis.getVoices();
             };
-        }
 
-        // Initialize App on Load
-        window.addEventListener("DOMContentLoaded", () => {
-            selectCategory("All Words");
-        });
+            /**
+             * Complete Categorized Word Bank from SpellBeeWordsL1.pdf (900+ words)
+             */
+            const WORD_BANK = {
+                "Alphabetical (A-Z)": [
+                    "A", "ABACUS", "ABIDE", "ABODE", "ACCEPT", "ACCESS", "ADDITION", "ADJUST", "ADMIT", "ADMIRE", "ADOPT", "ADORE", "ADULT", "ADVICE", "ALAS", "ALBUM", "ALIVE", "ALLOW", "ALMOST", "ALONG", "ALIEN", "ALWAYS", "ANGEL", "ANKLE", "ANSWER", "APART", "AREA", "AROUND", "ASLEEP", "ATLAS", "ATOM", "ATTEND", "AWARE", "AWAY",
+                    "BACK", "BADGE", "BAIL", "BAKERY", "BALLOON", "BALM", "BANG", "BATTLE", "BEARD", "BEGGAR", "BEHALF", "BEHAVE", "BELOW", "BENCH", "BESIDE", "BIBLE", "BITTER", "BLADE", "BLAME", "BLAST", "BLIND", "BLINK", "BLANK", "BLEED", "BOARD", "BOOT", "BORE", "BORN", "BOTTOM", "BOUND", "BRANCH", "BRAVO", "BRAVE", "BRICK", "BRIGHT", "BRIDGE", "BROOM", "BUBBLE", "BUILD", "BUSH", "BUSY", "BUTTON", "BUZZ",
+                    "CAGE", "CAMP", "CANCEL", "CARD", "CARGO", "CAROL", "CARPET", "CARTOON", "CATCH", "CAVE", "CENTRE", "CHAIN", "CHANCE", "CHASE", "CHAT", "CHEAP", "CHEAT", "CHECK", "CHIEF", "CHIRP", "CHIT", "CHOOSE", "CIRCUS", "CLIMB", "CLINIC", "CLOCK", "CLOSE", "CLOTH", "CONE", "COLLAR", "COVER", "CREAM", "CROSS", "CROWD", "CURB", "CURE", "CURVE",
+                    "DAIRY", "DAMP", "DARK", "DATA", "DAWN", "DEAF", "DECAY", "DECIDE", "DEEP", "DEFEAT", "DELAY", "DELETE", "DENSE", "DESK", "DIARY", "DIET", "DIGGING", "DIMPLE", "DOLL", "DOLLAR", "DOME", "DOZEN", "DRAFT", "DRAIN", "DRIVE", "DULL", "DUST", "DUTY",
+                    "ECHO", "EARLY", "EARN", "EASILY", "EDGE", "EDIT", "ELECT", "EMAIL", "EMPTY", "ENEMY", "ENTER", "EQUAL", "ESTATE", "ESSAY", "EVENT", "EXACT", "EXIST", "EXIT", "EXCITE", "EXTRA",
+                    "FACE", "FACIAL", "FACT", "FADE", "FAIR", "FAKE", "FALL", "FAME", "FAMILY", "FAMOUS", "FEAST", "FEVER", "FIELD", "FIERY", "FILM", "FILTH", "FINEST", "FINAL", "FINISH", "FINELY", "FLAG", "FLAME", "FLAP", "FLAT", "FLEE", "FLESH", "FORCE", "FORK", "FORM", "FORT", "FOUL", "FURY", "FUSE", "FUSS", "FUZZY",
+                    "GAIN", "GAME", "GANG", "GATHER", "GAZE", "GEAR", "GATE", "GIFT", "GLIDE", "GLITTER", "GLOBAL", "GLOBE", "GLOOM", "GRAND", "GRAVY", "GRAZE", "GRIP", "GROUP", "GROOM", "GUIDE", "GUILT",
+                    "HACK", "HAIL", "HALT", "HALL", "HANGER", "HARSH", "HASTE", "HASTY", "HEAL", "HEAP", "HEAT", "HERO", "HIDE", "HIKE", "HIRE", "HIVE", "HOIST", "HONOUR", "HOOD", "HOTEL", "HOST", "HOUR", "HOWL", "HUSH", "HUSK",
+                    "ICON", "IDOL", "IMAGE", "IMAGINE", "FUTURE", "INCH", "INCOME", "INDEX", "INDIA", "INDIGO", "INFECT", "INFORM", "INFIRM", "INFUSE", "INSULT", "INVENT", "INVITE", "IRON", "IVORY",
+                    "JACK", "JACKAL", "JAIL", "JANUARY", "JEANS", "JEEP", "JELLY", "JERK", "JERSEY", "JEST", "JUDGE", "JUNIOR", "JURY",
+                    "KARATE", "KEEN", "KENNEL", "KETTLE", "KHAKI", "KINGDOM", "KNEEL", "KNIGHT", "KNOB", "KNOCK",
+                    "LABEL", "LACE", "LACK", "LAMB", "LANE", "LAPTOP", "LARK", "LASER", "LATCH", "LATTER", "LAUGH", "LAVISH", "LAWN", "LEAD", "LEAP", "LEARN", "LAYOUT", "LEADER", "LEAF", "LEAK", "LEASE", "LEGAL", "LIFE", "LENS", "LESSON", "LEVER", "LIBRARY", "LIKELY", "LIME", "LIMIT", "LINEAR", "LINEN", "LOCK", "LOFT", "LOGIC", "LOGO", "LONG", "LOOSE", "LOST", "LEVEL", "LOUDLY", "LOWEST",
+                    "MACE", "MACHINE", "MAGNET", "MAIN", "MAJOR", "MAKER", "MALARIA", "MALE", "MALL", "MAIL", "MANIA", "MANLY", "MANNER", "MARGIN", "MARK", "MART", "MASH", "MASK", "MASTER", "MATERIAL", "MATTER", "MAZE", "MEASURE", "MEEK", "MENTION", "MERGE", "MERIT", "MILE", "MILL", "MINOR", "MISER", "MISUSE", "MOCK", "MORAL", "MUNCH",
+                    "NAIL", "NAKED", "NAPKIN", "NAPPY", "NATION", "NATIONAL", "NATIVE", "NATURAL", "NATURE", "NAUGHTY", "NAVAL", "NEARLY", "NEAT", "NEEDY", "NEEDLE", "NEWS", "NOTE", "NONE", "NORM", "NOTICE", "NOUN", "NOVEL", "NUMBER",
+                    "OBEY", "OCCUR", "ODDLY", "OFFICE", "OFFICER", "OFTEN", "OLIVE", "OMEN", "ONSET", "OPTION", "ORAL", "ORBIT", "ORDER", "ORGAN", "OUNCE", "OVEN", "OVAL", "OWNER",
+                    "PACE", "PACK", "PACT", "PADDLE", "PADDY", "PAIR", "PALE", "PALM", "PAPER", "PARCEL", "PARK", "PARTY", "PATCH", "PEEL", "PEEP", "PENAL", "PENNY", "PEPPER", "PERFORM", "PETROL", "PETTY", "PIANO", "PICKLE", "PICNIC", "PICTURE", "PILLOW", "PINE", "PIPE", "PIPER", "PITCH", "PLACE", "PLAIN", "PLAN", "PLAY", "PLEAT", "PLUMP", "PLUS", "POEM", "POINT", "POOR", "POUR", "PRAY", "PRESENT", "PRESS", "PRETTY", "PRINT", "PRIZE", "PROFIT", "PUBLIC", "PUPIL", "PURSE", "PURE", "PUSH",
+                    "QUAKE", "QUICK", "QUIT", "QUILL", "QUIP",
+                    "RACE", "RADAR", "RADIO", "RAID", "RAISE", "RANK", "RARE", "READ", "REAL", "REASON", "RECUR", "REJECT", "REMAIN", "REMOVE", "RENT", "REPAIR", "REPLY", "RETAIN", "RETURN", "RIBBON", "RICH", "RIDE", "RIFLE", "RIGHT", "RING", "RIVAL", "ROAM", "ROAR", "ROBIN", "ROTTEN", "ROUND", "ROUT", "ROUGH", "ROVER", "ROYAL", "RUIN", "RUSH", "RUST",
+                    "SACK", "SAFE", "SIGHT", "SAINT", "SAKE", "SANDAL", "SANITY", "SANDWICH", "SATIN", "SAUCE", "SAVE", "SATISFY", "SCANT", "SCARE", "SCORE", "SCRAP", "SCREEN", "SCREW", "SECRET", "SECTOR", "SERIAL", "SERVANT", "SETTLE", "SHADE", "SHAKE", "SHAPE", "SHED", "SHEET", "SHELL", "SHINE", "SHIRK", "SHORE", "SHOUT", "SHOVEL", "SIGNAL", "SILKY", "SIMILAR", "SIMPLE", "SINGLE", "SINK", "SIZE", "SKATE", "SKETCH", "SKILL", "SLACK", "SLICE", "SLIDE", "SLOPE", "SLUM", "SMOKE", "SMOOTH", "SNACK", "SNORE", "SOLID", "SOLVE", "SOMEONE", "SONG", "SORE", "SORRY", "SOUND", "SOUR", "SOUTH", "SPADE", "SPECIAL", "SPEECH", "SPILL", "SPITE", "STABLE", "STACK", "STAGE", "STAMP", "STATE", "STITCH", "STOVE", "STRAW", "STYLE", "SWELL", "SWING", "SWITCH", "SYMBOL", "SYRUP",
+                    "TABLE", "TACKLE", "TADPOLE", "TAILOR", "TALENT", "TAPE", "TARGET", "TART", "TASK", "TEAR", "TEASE", "TEMPLE", "TEND", "TENDER", "TENSE", "TEST", "TERM", "THEME", "THIEVES", "THANK", "THREAD", "THRILL", "TICKET", "TICKLE", "TIDY", "TIGHT", "TILT", "TIMID", "TINSEL", "TITLE", "TOIL", "TOKEN", "TOMB", "TONER", "TOOL", "TORCH", "TOWARD", "TOWER", "TOXIN", "TRACK", "TRADE", "TRAGIC", "TRAIL", "TRAM", "TRAP", "TRAVEL", "TRAY", "TREAT", "TRIAL", "TRIBE", "TRILL", "TROPHY", "TROUBLE", "TRUCE", "TRUCK", "TRUST", "TUNE", "TUNNEL", "TURF", "TURTLE", "TUTOR", "TURN", "TWIN", "TWIST", "TORN",
+                    "UGLY", "UMBRELLA", "UNABLE", "UNDER", "UNDO", "UNFIT", "UNIT", "UNITY", "UNTIDY", "UNTRUE", "UNUSED", "UPPER", "URGE", "URBAN", "URGENT", "USAGE", "USUAL",
+                    "VALID", "VALUE", "VANITY", "VAULT", "VEIL", "VEIN", "VERB", "VEST", "VICE", "VICTIM", "VILLAIN", "VIOLENT", "VIRUS", "VISUAL", "VITAL", "VIVID", "VOCAL",
+                    "WAFT", "WAGER", "WANE", "WARD", "WARM", "WARN", "WARP", "WASTE", "WEAK", "WEARY", "WEATHER", "WEEK", "WEIGH", "WHEEL", "WHILE", "WHIM", "WHIP", "WHISPER", "WICKED", "WIDE", "WIPE", "WIRE", "WISE", "WITHER", "WONDER", "WOODEN", "WORRY", "WORST", "WRAP", "WRIST", "WRITER", "WRONG",
+                    "YANK", "YAWN", "YEARN", "YELL", "YOLK", "YOUNG",
+                    "ZAP", "ZEAL", "ZEST", "ZONE"
+                ],
+                "The Colour Palette": [
+                    "AMBER", "BLACK", "BLUE", "BRONZE", "BROWN", "COPPER", "GOLD", "GREEN", "GREY", "JADE", "PINK", "PURPLE", "RED", "VIOLET", "WHITE", "YELLOW"
+                ],
+                "The Natural World": [
+                    "ALLIGATOR", "ANIMAL", "BEAR", "BEAVER", "BOAR", "BUSH", "CAMEL", "CLIFF", "CLIMATE", "CLOUD", "COBRA", "CORN", "COTTON", "CROW", "DEER", "DOLPHIN", "DOVE", "DONKEY", "EAGLE", "EARTH", "FARM", "FIELD", "FIRE", "FISH", "FLOWER", "FOREST", "GARDEN", "GRASS", "GOAT", "GULF", "HERB", "HILL", "HORSE", "HUMID", "INSECT", "JUNGLE", "JUTE", "KITTEN", "LAKE", "LAMB", "LAND", "LEAF", "LIGHT", "LION", "MICE", "MONKEY", "MOON", "MORNING", "MOTH", "NEST", "NIGHT", "OCEAN", "OTTER", "PARROT", "PENGUIN", "PIGEON", "PLANT", "POND", "PONY", "PUPPY", "RABBIT", "RAINBOW", "REEF", "RIVER", "ROCK", "ROOT", "SAND", "SEASON", "SHARK", "SHEEP", "SHELL", "SNAKE", "SNOW", "SOIL", "SPARROW", "SPIDER", "SUMMER", "SWAN", "TIDE", "TIGER", "TOAD", "TREE", "VALLEY", "WARM", "WHALE", "WIND", "WING", "WINTER", "WOLF", "WOOD", "WORM"
+                ],
+                "Eating and Drinking": [
+                    "APPLE", "BAKE", "BANANA", "BOIL", "BOWL", "BREAD", "BUTTER", "CAKE", "CANDY", "CARROT", "COFFEE", "COOK", "DINNER", "DRINK", "EGGS", "FLOUR", "FORK", "FRUIT", "GRAPE", "GRILL", "HEALTH", "HONEY", "HUNGRY", "JELLY", "JUICE", "KETTLE", "LEMON", "LUNCH", "MANGO", "MEAT", "MILK", "MUNCH", "NOODLES", "ONION", "ORANGE", "OVEN", "PEAR", "PEPPER", "PICKLE", "PIZZA", "PLATE", "PLUM", "RICE", "ROAST", "SALAD", "SALT", "SAUCE", "SNACK", "SOUP", "SPOON", "STEW", "STIR", "STOVE", "SUGAR", "TASTE", "TEAPOT", "THIRST", "TOAST", "TOFFEE", "TOMATO", "WATER"
+                ],
+                "Once Upon a Time": [
+                    "BEAST", "BEWITCH", "CASTLE", "CURSE", "DEMON", "DRAGON", "EERIE", "ENCHANT", "FAIRY", "FANTASY", "FATE", "GHOST", "GIANT", "HAUNT", "KING", "LEGEND", "LUCK", "MAGIC", "MONSTER", "MYTH", "POTION", "QUEEN", "QUEST", "SPELL", "SPIRIT", "TRICK", "WAND", "WISH"
+                ],
+                "People Around You": [
+                    "ACTOR", "AUNT", "BARBER", "CLOWN", "DANCER", "DAUGHTER", "DRIVER", "FATHER", "GUARD", "HELPER", "HUNTER", "MAID", "MOTHER", "NANNY", "NURSE", "PAINTER", "PILOT", "POLICE", "SAILOR", "SINGER", "TAILOR", "TEACHER", "THIEF", "UNCLE", "WAITER", "WORKER"
+                ],
+                "Thinking, Feeling, Being": [
+                    "AFRAID", "ALERT", "ALIVE", "ANGRY", "BOLD", "BRAVE", "CALM", "CARE", "DARE", "DREAM", "EAGER", "ENJOY", "FAITH", "FEAR", "FEEL", "FREE", "GENTLE", "GLAD", "GREEDY", "HAPPY", "HATE", "HONEST", "HOPE", "IDEA", "JOYFUL", "KEEN", "KIND", "LOVE", "MERCY", "MERRY", "NOBLE", "PAIN", "PANIC", "PITY", "PRIDE", "QUIET", "RAGE", "RELAX", "SELFISH", "SHOCK", "SILLY", "SMART", "SMILE", "SULK", "TIRED", "UPSET", "WEEP", "WORRY"
+                ]
+            };
+
+            // Application State
+            const state = {
+                category: "All Words",
+                pool: [],
+                history: [],
+                historyIndex: -1,
+                currentItem: null,
+                practiceMode: false,
+                wordRevealed: false,
+                speechRate: parseFloat(safeStorage.get("spellbee_speed", "1.0")) || 1.0,
+                cachedAudioUrl: "",
+                detailsCache: new Map(),
+                reviewedWords: new Set()
+            };
+
+            // DOM Elements
+            const els = {
+                categorySelect: document.getElementById("category-select"),
+                practiceToggleBtn: document.getElementById("practice-toggle-btn"),
+                poolCount: document.getElementById("pool-count"),
+                reviewedCount: document.getElementById("reviewed-count"),
+                wordCategoryBadge: document.getElementById("word-category-badge"),
+                statusDot: document.getElementById("status-dot"),
+                statusText: document.getElementById("status-text"),
+                targetWord: document.getElementById("target-word"),
+                practiceBox: document.getElementById("practice-box"),
+                maskedBlanks: document.getElementById("masked-blanks"),
+                spellingInput: document.getElementById("spelling-input"),
+                checkBtn: document.getElementById("check-btn"),
+                practiceFeedback: document.getElementById("practice-feedback"),
+                revealBtn: document.getElementById("reveal-btn"),
+                phoneticsDisplay: document.getElementById("phonetics-display"),
+                pronounceBtn: document.getElementById("pronounce-btn"),
+                speedSelect: document.getElementById("speed-select"),
+                prevBtn: document.getElementById("prev-btn"),
+                nextBtn: document.getElementById("next-btn"),
+                posTag: document.getElementById("pos-tag"),
+                definitionDisplay: document.getElementById("definition-display"),
+                exampleDisplay: document.getElementById("example-display"),
+                secondaryMeaningBox: document.getElementById("secondary-meaning-box"),
+                secondaryPos: document.getElementById("secondary-pos"),
+                secondaryDef: document.getElementById("secondary-def"),
+                toast: document.getElementById("toast")
+            };
+
+            let toastTimer = null;
+            function showToast(msg) {
+                els.toast.textContent = msg;
+                els.toast.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    els.toast.classList.remove("show");
+                }, 2600);
+            }
+
+            /**
+             * Builds deduplicated word pool for selected category
+             */
+            function buildPool(category) {
+                const list = [];
+                const seen = new Set();
+
+                if (category === "All Words") {
+                    for (const [catName, words] of Object.entries(WORD_BANK)) {
+                        for (const w of words) {
+                            const clean = w.trim().toUpperCase();
+                            if (clean && !seen.has(clean)) {
+                                seen.add(clean);
+                                list.push({ word: clean, category: catName });
+                            }
+                        }
+                    }
+                } else if (WORD_BANK[category]) {
+                    for (const w of WORD_BANK[category]) {
+                        const clean = w.trim().toUpperCase();
+                        if (clean && !seen.has(clean)) {
+                            seen.add(clean);
+                            list.push({ word: clean, category });
+                        }
+                    }
+                }
+
+                state.pool = list;
+                els.poolCount.textContent = list.length;
+            }
+
+            /**
+             * Masks the target word inside definitions or example sentences during Practice Mode
+             */
+            function maskWordInText(text, targetWord) {
+                if (!text || !targetWord) return text;
+                const escaped = targetWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                const regex = new RegExp("\\b" + escaped + "\\b", "gi");
+                return text.replace(regex, "_____");
+            }
+
+            /**
+             * Mobile-safe Audio Pronunciation (Web Speech API + Dictionary MP3 Fallback)
+             */
+            function pronounceWord() {
+                if (!state.currentItem) return;
+                const word = state.currentItem.word.toLowerCase();
+                const rate = state.speechRate;
+
+                const playMp3Fallback = () => {
+                    if (state.cachedAudioUrl) {
+                        try {
+                            const audio = new Audio(state.cachedAudioUrl);
+                            audio.playbackRate = rate;
+                            audio.play().catch(() => {
+                                showToast("Tap Pronounce again to allow audio playback.");
+                            });
+                            return true;
+                        } catch (e) {
+                            return false;
+                        }
+                    }
+                    return false;
+                };
+
+                if ("speechSynthesis" in window) {
+                    try {
+                        window.speechSynthesis.cancel();
+                        window.speechSynthesis.resume();
+
+                        const voices = window.speechSynthesis.getVoices();
+                        // If voices array is completely empty and we already have an MP3 URL, use MP3
+                        if (voices.length === 0 && state.cachedAudioUrl) {
+                            playMp3Fallback();
+                            return;
+                        }
+
+                        const utterance = new SpeechSynthesisUtterance(word);
+                        utterance.lang = "en-US";
+                        utterance.rate = rate;
+                        utterance.pitch = 1.0;
+                        utterance.volume = 1.0;
+
+                        const preferredVoice =
+                            voices.find(v => v.lang.startsWith("en") && v.localService) ||
+                            voices.find(v => v.lang.startsWith("en"));
+
+                        if (preferredVoice) {
+                            utterance.voice = preferredVoice;
+                        }
+
+                        utterance.onerror = () => {
+                            if (!playMp3Fallback()) {
+                                showToast("Speech audio unavailable on this browser.");
+                            }
+                        };
+
+                        // 50ms delay prevents cancel() from canceling the newly queued utterance on mobile
+                        setTimeout(() => {
+                            window.speechSynthesis.speak(utterance);
+                        }, 50);
+                        return;
+                    } catch (err) {
+                        // Fall through to MP3 fallback
+                    }
+                }
+
+                if (!playMp3Fallback()) {
+                    showToast("Audio pronunciation is not supported in this browser.");
+                }
+            }
+
+            /**
+             * Fetches dictionary data with a strict 2.5s AbortController timeout so it never hangs
+             */
+            async function fetchWordDetails(word) {
+                const key = word.toLowerCase();
+                if (state.detailsCache.has(key)) {
+                    return state.detailsCache.get(key);
+                }
+
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 2500);
+
+                try {
+                    const response = await fetch(
+                        `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`,
+                        { signal: controller.signal }
+                    );
+                    clearTimeout(timeoutId);
+
+                    if (!response.ok) {
+                        throw new Error("Entry not found");
+                    }
+
+                    const data = await response.json();
+                    const entry = data[0];
+
+                    // Extract IPA phonetic and MP3 audio URL
+                    let phonetic = entry.phonetic || "";
+                    let audioUrl = "";
+                    if (Array.isArray(entry.phonetics)) {
+                        const pText = entry.phonetics.find(p => p.text && p.text.trim());
+                        if (!phonetic && pText) phonetic = pText.text.trim();
+
+                        const pAudio = entry.phonetics.find(p => p.audio && p.audio.trim());
+                        if (pAudio) audioUrl = pAudio.audio.trim();
+                    }
+                    if (!phonetic) phonetic = `/${key}/`;
+
+                    // Extract primary meaning & usage example
+                    let primaryPos = "vocabulary";
+                    let primaryDef = `Spell Bee Level 1 vocabulary word: "${word}".`;
+                    let exampleSentence = "";
+                    let secondaryPos = "";
+                    let secondaryDef = "";
+
+                    if (Array.isArray(entry.meanings) && entry.meanings.length > 0) {
+                        const m1 = entry.meanings[0];
+                        primaryPos = m1.partOfSpeech || "vocabulary";
+                        if (Array.isArray(m1.definitions) && m1.definitions.length > 0) {
+                            primaryDef = m1.definitions[0].definition || primaryDef;
+                            const withEx = m1.definitions.find(d => d.example && d.example.trim());
+                            if (withEx) exampleSentence = withEx.example.trim();
+                        }
+
+                        if (entry.meanings.length > 1) {
+                            const m2 = entry.meanings[1];
+                            if (Array.isArray(m2.definitions) && m2.definitions.length > 0) {
+                                secondaryPos = m2.partOfSpeech || "";
+                                secondaryDef = m2.definitions[0].definition || "";
+                            }
+                        }
+                    }
+
+                    if (!exampleSentence) {
+                        exampleSentence = `Can you spell the word "${key}" correctly in the Spell Bee competition?`;
+                    }
+
+                    const result = {
+                        phonetic,
+                        audioUrl,
+                        partOfSpeech: primaryPos,
+                        definition: primaryDef,
+                        example: exampleSentence,
+                        secondaryPos,
+                        secondaryDef,
+                        live: true
+                    };
+
+                    state.detailsCache.set(key, result);
+                    return result;
+                } catch (err) {
+                    clearTimeout(timeoutId);
+                    const fallback = {
+                        phonetic: `/${key}/`,
+                        audioUrl: "",
+                        partOfSpeech: (word === "INDIA" || word === "JANUARY") ? "proper noun" : "spell bee word",
+                        definition: `Official Wiz International Spell Bee (Level 1) word from the "${state.currentItem?.category || "Word Bank"}" list.`,
+                        example: `Practice pronouncing and spelling "${key}" aloud.`,
+                        secondaryPos: "",
+                        secondaryDef: "",
+                        live: false
+                    };
+                    state.detailsCache.set(key, fallback);
+                    return fallback;
+                }
+            }
+
+            /**
+             * Updates the UI for Word visibility (Normal vs Practice Mode)
+             */
+            function updateWordVisibility(details) {
+                if (!state.currentItem) return;
+                const word = state.currentItem.word;
+                const hideWord = state.practiceMode && !state.wordRevealed;
+
+                if (hideWord) {
+                    els.targetWord.classList.add("hidden");
+                    els.practiceBox.classList.remove("hidden");
+                    const blanks = Array(word.length).fill("_").join(" ");
+                    els.maskedBlanks.textContent = `Listen & spell (${word.length} letters): ${blanks}`;
+                } else {
+                    els.targetWord.classList.remove("hidden");
+                    els.practiceBox.classList.add("hidden");
+                    els.targetWord.textContent = word;
+                }
+
+                if (details) {
+                    els.definitionDisplay.textContent = hideWord
+                        ? maskWordInText(details.definition, word)
+                        : details.definition;
+
+                    const formattedEx = `"${details.example}"`;
+                    els.exampleDisplay.textContent = hideWord
+                        ? maskWordInText(formattedEx, word)
+                        : formattedEx;
+
+                    if (details.secondaryDef) {
+                        els.secondaryMeaningBox.classList.remove("hidden");
+                        els.secondaryPos.textContent = `${details.secondaryPos}:`;
+                        els.secondaryDef.textContent = hideWord
+                            ? maskWordInText(details.secondaryDef, word)
+                            : details.secondaryDef;
+                    } else {
+                        els.secondaryMeaningBox.classList.add("hidden");
+                    }
+                }
+            }
+
+            /**
+             * Renders a word item and fetches its meaning
+             */
+            let currentDetails = null;
+            async function renderWordItem(item) {
+                state.currentItem = item;
+                state.wordRevealed = false;
+                state.cachedAudioUrl = "";
+                currentDetails = null;
+
+                state.reviewedWords.add(item.word);
+                els.reviewedCount.textContent = state.reviewedWords.size;
+                els.wordCategoryBadge.textContent = item.category;
+
+                // Reset practice inputs
+                els.spellingInput.value = "";
+                els.practiceFeedback.textContent = "";
+                els.practiceFeedback.className = "practice-feedback";
+
+                // Update navigation button states
+                els.prevBtn.disabled = state.historyIndex <= 0;
+
+                // Show immediate loading placeholders while API fetches (max 2.5s)
+                els.phoneticsDisplay.textContent = "/.../";
+                els.posTag.textContent = "loading";
+                els.definitionDisplay.textContent = "Loading meaning...";
+                els.exampleDisplay.textContent = '"Loading usage example..."';
+                els.secondaryMeaningBox.classList.add("hidden");
+                els.statusDot.classList.add("loading");
+                els.statusText.textContent = "Fetching...";
+
+                updateWordVisibility(null);
+
+                if (state.practiceMode) {
+                    pronounceWord();
+                    setTimeout(() => els.spellingInput.focus(), 80);
+                }
+
+                const details = await fetchWordDetails(item.word);
+                if (state.currentItem?.word !== item.word) return;
+
+                currentDetails = details;
+                state.cachedAudioUrl = details.audioUrl || "";
+                els.phoneticsDisplay.textContent = details.phonetic;
+                els.posTag.textContent = details.partOfSpeech;
+                els.statusDot.classList.remove("loading");
+                els.statusText.textContent = details.live ? "Ready" : "Offline / Basic";
+
+                updateWordVisibility(details);
+            }
+
+            /**
+             * Selects and loads a new random word from the current category pool
+             */
+            function nextRandomWord() {
+                if (!state.pool.length) return;
+
+                let candidate = state.pool[Math.floor(Math.random() * state.pool.length)];
+                if (state.pool.length > 1 && state.currentItem) {
+                    let attempts = 0;
+                    while (candidate.word === state.currentItem.word && attempts < 10) {
+                        candidate = state.pool[Math.floor(Math.random() * state.pool.length)];
+                        attempts++;
+                    }
+                }
+
+                // Truncate forward history if user went back earlier
+                if (state.historyIndex < state.history.length - 1) {
+                    state.history = state.history.slice(0, state.historyIndex + 1);
+                }
+
+                state.history.push(candidate);
+                state.historyIndex = state.history.length - 1;
+                renderWordItem(candidate);
+            }
+
+            /**
+             * Steps backward in session history
+             */
+            function previousWord() {
+                if (state.historyIndex > 0) {
+                    state.historyIndex--;
+                    renderWordItem(state.history[state.historyIndex]);
+                }
+            }
+
+            /**
+             * Checks user spelling attempt in Practice Mode
+             */
+            function checkSpelling() {
+                if (!state.currentItem) return;
+                const guess = els.spellingInput.value.trim().toUpperCase();
+                if (!guess) {
+                    showToast("Type your spelling first!");
+                    els.spellingInput.focus();
+                    return;
+                }
+
+                if (guess === state.currentItem.word) {
+                    els.practiceFeedback.textContent = "Correct! Great job!";
+                    els.practiceFeedback.className = "practice-feedback feedback-correct";
+                    state.wordRevealed = true;
+                    updateWordVisibility(currentDetails);
+                } else {
+                    els.practiceFeedback.textContent = `Not quite ("${guess}"). Try again or click Reveal Word.`;
+                    els.practiceFeedback.className = "practice-feedback feedback-wrong";
+                }
+            }
+
+            /**
+             * Event Listeners
+             */
+            els.categorySelect.addEventListener("change", (e) => {
+                state.category = e.target.value;
+                state.history = [];
+                state.historyIndex = -1;
+                buildPool(state.category);
+                nextRandomWord();
+            });
+
+            els.practiceToggleBtn.addEventListener("click", () => {
+                state.practiceMode = !state.practiceMode;
+                state.wordRevealed = false;
+                els.practiceToggleBtn.classList.toggle("active", state.practiceMode);
+                els.practiceToggleBtn.setAttribute("aria-pressed", String(state.practiceMode));
+                els.practiceToggleBtn.innerHTML = state.practiceMode
+                    ? "<span>&#127911; Practice Mode: ON</span>"
+                    : "<span>&#127911; Practice Mode: OFF</span>";
+
+                updateWordVisibility(currentDetails);
+                if (state.practiceMode) {
+                    pronounceWord();
+                    els.spellingInput.focus();
+                }
+            });
+
+            els.pronounceBtn.addEventListener("click", pronounceWord);
+
+            els.speedSelect.addEventListener("change", (e) => {
+                state.speechRate = parseFloat(e.target.value) || 1.0;
+                safeStorage.set("spellbee_speed", String(state.speechRate));
+                pronounceWord();
+            });
+
+            els.nextBtn.addEventListener("click", nextRandomWord);
+            els.prevBtn.addEventListener("click", previousWord);
+            els.checkBtn.addEventListener("click", checkSpelling);
+
+            els.spellingInput.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    checkSpelling();
+                }
+            });
+
+            els.revealBtn.addEventListener("click", () => {
+                state.wordRevealed = true;
+                updateWordVisibility(currentDetails);
+            });
+
+            // Keyboard Shortcuts (Space = Next Word, R = Repeat Pronunciation)
+            document.addEventListener("keydown", (e) => {
+                if (document.activeElement === els.spellingInput) return;
+                if (e.code === "Space") {
+                    e.preventDefault();
+                    nextRandomWord();
+                } else if (e.key === "r" || e.key === "R") {
+                    e.preventDefault();
+                    pronounceWord();
+                }
+            });
+
+            // Preload voices on mobile browsers when available
+            if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+                window.speechSynthesis.onvoiceschanged = () => {
+                    window.speechSynthesis.getVoices();
+                };
+            }
+
+            // Initialize App Immediately
+            els.speedSelect.value = String(state.speechRate);
+            buildPool("All Words");
+            nextRandomWord();
+        })();
     </script>
 </body>
 </html>
